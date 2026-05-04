@@ -8,7 +8,7 @@ app = FastAPI()
 # Load scaler only
 scaler = joblib.load("scaler.pkl")
 
-print(" API Running Without TensorFlow")
+print("🚀 API Running Without TensorFlow")
 
 # =========================
 # LOAD DATA

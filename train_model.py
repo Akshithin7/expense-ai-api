@@ -4,7 +4,7 @@ import tensorflow as tf
 import joblib
 from sklearn.preprocessing import MinMaxScaler
 
-print("\n TRAINING STARTED...\n")
+print("\n🚀 TRAINING STARTED...\n")
 
 # =========================
 # LOAD CSV
@@ -18,7 +18,7 @@ df['uname'] = df['uname'].astype(str).str.strip()
 
 df = df.dropna()
 
-print("Raw rows:", len(df))
+print("📊 Raw rows:", len(df))
 
 # =========================
 # DAILY GROUPING
@@ -26,10 +26,10 @@ print("Raw rows:", len(df))
 daily = df.groupby('pdate', as_index=False)['product_price'].sum()
 daily = daily.sort_values('pdate')
 
-print("Daily rows:", len(daily))
+print("📊 Daily rows:", len(daily))
 
 if len(daily) < 8:
-    raise ValueError("Need at least 8 days of data")
+    raise ValueError("❌ Need at least 8 days of data")
 
 # =========================
 # SCALE DATA
@@ -39,7 +39,7 @@ scaled = scaler.fit_transform(daily[['product_price']])
 
 joblib.dump(scaler, "scaler.pkl")
 
-print("Scaler saved")
+print("✅ Scaler saved")
 
 # =========================
 # SEQUENCES (7 DAYS)
@@ -55,7 +55,7 @@ y = np.array(y)
 
 X = X.reshape(X.shape[0], X.shape[1], 1)
 
-print("Training shape:", X.shape)
+print("📊 Training shape:", X.shape)
 
 # =========================
 # MODEL
@@ -79,4 +79,4 @@ model.fit(X, y, epochs=20, verbose=1)
 # =========================
 model.save("lstm_model.keras")
 
-print("\n TRAINING COMPLETE")
+print("\n🎯 TRAINING COMPLETE")
